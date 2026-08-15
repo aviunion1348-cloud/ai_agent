@@ -1,0 +1,26 @@
+{
+  "name": "operative",
+  "version": "2.0.0",
+  "description": "OPERATIVE — Deployable AI Workforce. Hire cartoon AI specialists, deploy each to a folder, and they autonomously research and act on whatever you drop in.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check src/operatives.js && node --check src/llm.js && node --check src/store.js && node --check src/station.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "workforce",
+    "local-first",
+    "filesystem",
+    "sse"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

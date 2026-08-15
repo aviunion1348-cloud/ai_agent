@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATIVE — Deployable AI Workforce</title>
+  <meta name="description" content="Hire cartoon AI specialists, deploy each to a folder, and they autonomously research and act on whatever you drop in.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8def'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='9.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <div id="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8def"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+          <circle cx="16" cy="16" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+          <circle cx="16" cy="9.5" r="2.6" fill="#fff"/>
+        </svg>
+        <div>
+          <div class="bname">OPERATIVE</div>
+          <div class="bsub">AI Workforce</div>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <button data-view="dashboard"><span class="nicon">▦</span> Command Deck</button>
+        <button data-view="roster"><span class="nicon">🪪</span> Operative Roster</button>
+        <button data-view="stations"><span class="nicon">📁</span> Deployments <span class="badge" id="nav-station-badge" hidden>0</span></button>
+        <button data-view="feed"><span class="nicon">⚡</span> Live Feed</button>
+        <button data-view="settings"><span class="nicon">⚙️</span> Settings</button>
+      </nav>
+
+      <div class="brain-card sim" id="brain-card">
+        <div class="bc-row"><span class="bc-dot"></span><span class="bc-mode" id="brain-mode">SIM MODE</span></div>
+        <div class="bc-detail" id="brain-detail">No API key — running on the built-in simulator.</div>
+        <button class="bc-btn" id="brain-btn">Connect a real model →</button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main>
+      <header id="topbar">
+        <div>
+          <div class="mobile-brand">
+            <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8def"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+              <rect width="32" height="32" rx="9" fill="url(#lgm)"/>
+              <circle cx="16" cy="16" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+              <circle cx="16" cy="9.5" r="2.6" fill="#fff"/>
+            </svg>
+            <span class="bname">OPERATIVE</span>
+          </div>
+          <h1 id="view-title">Command Deck</h1>
+          <div class="sub" id="view-sub">Your deployable AI workforce, at a glance.</div>
+        </div>
+        <button class="btn btn-primary" id="top-deploy">＋ <span>Deploy Operative</span></button>
+      </header>
+
+      <!-- views -->
+      <section class="view" id="view-dashboard"></section>
+      <section class="view" id="view-roster"></section>
+      <section class="view" id="view-stations"></section>
+      <section class="view" id="view-station"></section>
+      <section class="view" id="view-feed"></section>
+      <section class="view" id="view-settings"></section>
+    </main>
+  </div>
+
+  <!-- ================= DEPLOY MODAL (Part 16) ================= -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Deploy an Operative">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Deploy an Operative</h2>
+          <p>Pick a specialist. They get a live folder pair — anything dropped into <b>inbox/</b> is read, researched, and delivered as a report to <b>outbox/</b>.</p>
+        </div>
+        <button class="icon-btn" id="modal-x" aria-label="Close">✕</button>
+      </div>
+      <div id="deploy-grid" class="deploy-grid"></div>
+      <div id="deploy-config" class="deploy-config hidden">
+        <div class="dc-head">
+          <span id="dc-avatar"></span>
+          <div>
+            <div class="dc-title">Deploy <span id="dc-codename">ATLAS</span> →</div>
+            <div class="dc-role" id="dc-role">Research Analyst</div>
+          </div>
+        </div>
+        <label for="dc-name">Station name</label>
+        <input id="dc-name" maxlength="48" placeholder="e.g. EV Watch">
+        <label for="dc-instructions">Standing instructions — applied to every file dropped in</label>
+        <textarea id="dc-instructions"></textarea>
+        <div class="dc-actions">
+          <button class="btn btn-ghost" id="dc-back">← Back</button>
+          <div class="right">
+            <button class="btn btn-primary" id="dc-confirm">Deploy →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="/js/avatars.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
